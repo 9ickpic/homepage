@@ -4,310 +4,8 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="./assets/style.css">
     <title>Start Page - y_selyutin</title>
-    <style>
-        @import url("https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;700&display=swap");
-
-        :root {
-            --bg: #0d1117;
-            --bg-alt: #161b22;
-            --accent: #c792ea;
-            --secondary-accent: #82aaff;
-            --text: #d4d4d4;
-            --muted: #8b949e;
-            --border: #30363d;
-            --glow: 0 0 8px rgba(199, 146, 234, 0.2);
-            --glow-hover: 0 0 12px rgba(130, 170, 255, 0.4);
-            --grid-gutter: 1.5rem;
-        }
-
-        * {
-            box-sizing: border-box;
-            margin: 0;
-            padding: 0;
-        }
-
-        html,
-        body {
-            background: var(--bg);
-            color: var(--text);
-            font-family: "JetBrains Mono", monospace;
-            line-height: 1.6;
-            font-size: 14px;
-            scroll-behavior: smooth;
-            height: 100vh;
-        }
-
-        .container {
-            max-width: 1400px;
-            margin: 0 auto;
-            padding: 2rem;
-            min-height: 100vh;
-            display: flex;
-            flex-direction: column;
-        }
-
-        .header {
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            margin-bottom: 3rem;
-            padding: 1rem 2rem;
-            background: var(--bg-alt);
-            border: 1px solid var(--border);
-            border-radius: 8px;
-            position: relative;
-            overflow: hidden;
-        }
-
-        .header::before {
-            content: "";
-            position: absolute;
-            top: 0;
-            left: 0;
-            right: 0;
-            height: 2px;
-            background: linear-gradient(90deg, var(--accent), var(--secondary-accent));
-        }
-
-        .social-links {
-            display: flex;
-            gap: 1rem;
-            align-items: center;
-        }
-
-        .social-links a {
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            width: 40px;
-            height: 40px;
-            border: 1px solid var(--border);
-            border-radius: 4px;
-            text-decoration: none;
-            transition: all 0.3s ease;
-            background: var(--bg);
-        }
-
-        .social-links a:hover {
-            border-color: var(--secondary-accent);
-            box-shadow: var(--glow-hover);
-            transform: translateY(-2px);
-        }
-
-        .username {
-            font-size: 1.5rem;
-            font-weight: 700;
-            color: var(--accent);
-            text-shadow: var(--glow);
-        }
-
-        .search-section {
-            margin-bottom: 3rem;
-            text-align: center;
-        }
-
-        .search-container {
-            max-width: 600px;
-            margin: 0 auto;
-            position: relative;
-        }
-
-        .search-input {
-            width: 100%;
-            padding: 1rem 1.5rem;
-            background: var(--bg-alt);
-            border: 2px solid var(--border);
-            border-radius: 8px;
-            color: var(--text);
-            font-family: "JetBrains Mono", monospace;
-            font-size: 1rem;
-            outline: none;
-            transition: all 0.3s ease;
-        }
-
-        .search-input:focus {
-            border-color: var(--accent);
-            box-shadow: var(--glow);
-        }
-
-        .search-input::placeholder {
-            color: var(--muted);
-        }
-
-        .folders-grid {
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
-            gap: 2rem;
-            flex: 1;
-        }
-
-        .folder {
-            background: var(--bg-alt);
-            border: 1px solid var(--border);
-            border-radius: 8px;
-            padding: 1.5rem;
-            transition: all 0.3s ease;
-            position: relative;
-            overflow: hidden;
-        }
-
-        .folder::before {
-            content: "";
-            position: absolute;
-            top: 0;
-            left: 0;
-            right: 0;
-            height: 2px;
-            background: var(--secondary-accent);
-            transform: scaleX(0);
-            transition: transform 0.3s ease;
-        }
-
-        .folder:hover::before {
-            transform: scaleX(1);
-            background: var(--secondary-accent);
-        }
-
-        .folder:hover {
-            border-color: var(--secondary-accent);
-            box-shadow: var(--glow-hover);
-            transform: translateY(-2px);
-        }
-
-        .folder-header {
-            display: flex;
-            align-items: center;
-            gap: 0.8rem;
-            margin-bottom: 1rem;
-        }
-
-        .folder-icon {
-            width: 24px;
-            height: 24px;
-            color: var(--accent);
-            transition: color 0.3s ease;
-        }
-
-        .folder:hover .folder-icon {
-            color: var(--secondary-accent);
-        }
-
-        .folder-title {
-            font-size: 1.1rem;
-            font-weight: 600;
-            color: var(--text);
-        }
-
-        .folder-links {
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
-            gap: 0.8rem;
-        }
-
-        .folder-link {
-            display: flex;
-            align-items: center;
-            gap: 0.5rem;
-            padding: 0.6rem 0.8rem;
-            background: var(--bg);
-            border: 1px solid var(--border);
-            border-radius: 4px;
-            color: var(--text);
-            text-decoration: none;
-            font-size: 0.85rem;
-            transition: all 0.3s ease;
-            white-space: nowrap;
-            overflow: hidden;
-            text-overflow: ellipsis;
-        }
-
-        .folder-link:hover {
-            border-color: var(--accent);
-            color: var(--accent);
-            box-shadow: var(--glow);
-            transform: translateX(2px);
-        }
-
-        .link-icon {
-            width: 16px;
-            height: 16px;
-            flex-shrink: 0;
-        }
-
-        footer {
-            text-align: center;
-            padding: 1rem;
-            color: var(--muted);
-            font-size: 0.9rem;
-        }
-
-        @keyframes fadeInUp {
-            from {
-                opacity: 0;
-                transform: translateY(20px);
-            }
-
-            to {
-                opacity: 1;
-                transform: translateY(0);
-            }
-        }
-
-        .folder {
-            animation: fadeInUp 0.6s ease-out;
-        }
-
-        .folder:nth-child(1) {
-            animation-delay: 0.1s;
-        }
-
-        .folder:nth-child(2) {
-            animation-delay: 0.2s;
-        }
-
-        .folder:nth-child(3) {
-            animation-delay: 0.3s;
-        }
-
-        .folder:nth-child(4) {
-            animation-delay: 0.4s;
-        }
-
-        .folder:nth-child(5) {
-            animation-delay: 0.5s;
-        }
-
-        .folder:nth-child(6) {
-            animation-delay: 0.6s;
-        }
-
-        @media (max-width: 1024px) {
-            .folders-grid {
-                grid-template-columns: 1fr;
-            }
-        }
-
-        @media (max-width: 768px) {
-            .header {
-                flex-direction: column;
-                gap: 1rem;
-                text-align: center;
-            }
-
-            .folders-grid {
-                grid-template-columns: 1fr;
-            }
-
-            .folder-links {
-                grid-template-columns: 1fr;
-            }
-
-            .container {
-                padding: 1rem;
-            }
-        }
-    </style>
 </head>
 
 <body>
@@ -315,7 +13,13 @@
         <!-- Шапка -->
         <header class="header">
             <div class="time" id="time"></div>
-            <div class="username">y_selyutin</div>
+            <div class="folder-header">
+                <svg class="folder-icon" viewBox="0 0 24 24" fill="currentColor">
+                    <path d="M14,2H6A2,2 0 0,0 4,4V20A2,2 0 0,0 6,22H18A2,2 0 0,0 20,20V8L14,2M18,20H6V4H13V9H18V20Z" />
+                </svg>
+                <h3 class="folder-title">Docs & Instructions</h3>
+            </div>
+            <a class="username" href="https://t.me/y_selyutin">@y_selyutin</a>
         </header>
 
         <!-- Поиск -->
@@ -338,17 +42,13 @@
                 </div>
                 <div class="folder-links">
                     <a href="https://calendar.google.com" class="folder-link" target="_blank">
-                        <svg class="link-icon" viewBox="0 0 24 24" fill="currentColor">
-                            <path
-                                d="M19 3h-1V1h-2v2H8V1H6v2H5c-1.11 0-1.99.9-1.99 2L3 19c0 1.1.89 2 2 2h14c1.1 0 2-.9 2-2V5c0-1.1-.9-2-2-2zm0 16H5V8h14v11zM7 10h5v5H7z" />
-                        </svg>
+                        <img src="https://upload.wikimedia.org/wikipedia/commons/a/a5/Google_Calendar_icon_%282020%29.svg"
+                            alt="google calendar" width="16" height="16">
                         Google Calendar
                     </a>
-                    <a href="https://obsidian.md" class="folder-link" target="_blank">
-                        <svg class="link-icon" viewBox="0 0 24 24" fill="currentColor">
-                            <path
-                                d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z" />
-                        </svg>
+                    <a href="https://obsidian.md/account/" class="folder-link" target="_blank">
+                        <img src="https://upload.wikimedia.org/wikipedia/commons/1/10/2023_Obsidian_logo.svg"
+                            alt="obsidian" width="16" height="16">
                         Obsidian
                     </a>
                 </div>
@@ -392,10 +92,7 @@
                 </div>
                 <div class="folder-links">
                     <a href="https://hexlet.io" class="folder-link" target="_blank">
-                        <svg class="link-icon" viewBox="0 0 24 24" fill="currentColor">
-                            <path
-                                d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z" />
-                        </svg>
+                        <img src="https://ru.hexlet.io/favicon.svg" alt="hexlet.io" width="16" height="16">
                         Hexlet.io
                     </a>
                     <a href="https://www.codewars.com" class="folder-link" target="_blank">
@@ -494,11 +191,17 @@
                         </svg>
                         Twitter
                     </a>
+                    <a href="https://mail.google.com/mail/u/0/#inbox" class="folder-link" target="_blank">
+                        <img width="16" height="16"
+                            src="https://upload.wikimedia.org/wikipedia/commons/7/7e/Gmail_icon_%282020%29.svg"
+                            alt="Gmail">
+                        Gmail
+                    </a>
                 </div>
             </div>
 
             <!-- Docs & Instructions -->
-            <div class="folder">
+            <div class="folder docs hidden">
                 <div class="folder-header">
                     <svg class="folder-icon" viewBox="0 0 24 24" fill="currentColor">
                         <path
@@ -642,7 +345,7 @@
         });
 
         // Добавление больше ссылок в папку Docs & Instructions
-        const docsFolder = document.querySelector('.folder:nth-child(3) .folder-links');
+        const docsFolder = document.querySelector('.folder:nth-child(6) .folder-links');
         const additionalDocs = [
             { name: 'Bootstrap', url: 'https://getbootstrap.com/docs' },
             { name: 'SCSS', url: 'https://sass-lang.com/documentation' },
@@ -672,6 +375,14 @@
         setInterval(() => {
             document.querySelector('#time').textContent = Date();
         }, 1000);
+
+        // docs-modal
+
+        const docsBtn = document.querySelector('.header .folder-header');
+        docsBtn.addEventListener('click', () => {
+            const docsFolder = document.querySelector('.docs');
+            docsFolder.classList.toggle('hidden');
+        });
     </script>
 </body>
 
